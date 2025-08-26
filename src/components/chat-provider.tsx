@@ -50,6 +50,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         ]);
       } else {
         console.error("Failed to fetch icon on load.");
+        // Set a default message even if icon fetching fails
         setMessages([
             {
               id: '1',
