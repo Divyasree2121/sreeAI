@@ -16,6 +16,7 @@ type ChatContextType = {
   setSummary: React.Dispatch<React.SetStateAction<string>>;
   icon: string | null;
   setIcon: React.Dispatch<React.SetStateAction<string | null>>;
+  isLoading: boolean;
 };
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -35,9 +36,12 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summary, setSummary] = useState('');
   const [icon, setIcon] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
 
   useEffect(() => {
     const fetchIcon = async () => {
+      setIsLoading(true);
       const result = await getIcon();
       if (result.success && result.dataUri) {
         setIcon(result.dataUri);
@@ -59,6 +63,7 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
             },
           ]);
       }
+      setIsLoading(false);
     };
     fetchIcon();
   }, []);
@@ -88,7 +93,8 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     summary,
     setSummary,
     icon,
-    setIcon
+    setIcon,
+    isLoading,
   };
   
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
