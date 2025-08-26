@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, Cog } from 'lucide-react';
+import { ArrowUp, Heart } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -122,7 +122,7 @@ export function ChatInterface() {
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <Cog className="h-6 w-6" />
+                  <Heart className="h-6 w-6" />
                   <span className="sr-only">Settings</span>
                 </Button>
               </PopoverTrigger>
