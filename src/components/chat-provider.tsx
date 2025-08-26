@@ -37,27 +37,26 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summary, setSummary] = useState('');
   const [icon, setIcon] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
 
   useEffect(() => {
     const fetchIcon = async () => {
+      setIsLoading(true);
       const result = await getIcon();
       if (result.success && result.dataUri) {
         setIcon(result.dataUri);
       } else {
         console.error("Failed to fetch icon on load.", result.error);
       }
-      setTimeout(() => {
-        setMessages([
-          {
-            id: '1',
-            role: 'assistant',
-            content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
-          },
-        ]);
-        setIsLoading(false);
-      }, 500);
+      setMessages([
+        {
+          id: '1',
+          role: 'assistant',
+          content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
+        },
+      ]);
+      setIsLoading(false);
     };
     fetchIcon();
   }, []);
