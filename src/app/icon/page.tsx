@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -10,25 +11,16 @@ import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { SettingsPanel } from '@/components/settings-panel';
-import { ChatProvider } from '@/components/chat-provider';
+import { ChatProvider, useChat } from '@/components/chat-provider';
 
 function IconPageContent() {
-  const [icon, setIcon] = useState<string | null>(null);
+  const { icon, isLoading: isChatLoading } = useChat();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchIcon = async () => {
-      setIsLoading(true);
-      const result = await getIcon();
-      if (result.success && result.dataUri) {
-        setIcon(result.dataUri);
-      } else {
-        console.error('Failed to fetch icon.');
-      }
-      setIsLoading(false);
-    };
-    fetchIcon();
-  }, []);
+    // We rely on the ChatProvider's loading state
+    setIsLoading(isChatLoading);
+  }, [isChatLoading]);
 
   return (
     <div className="flex h-screen w-full items-center justify-center bg-background">
