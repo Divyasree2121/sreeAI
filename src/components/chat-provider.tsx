@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Message } from '@/lib/types';
@@ -41,31 +42,22 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const fetchIcon = async () => {
-      // Don't set isLoading to true here to prevent skeleton from re-appearing
       const result = await getIcon();
       if (result.success && result.dataUri) {
         setIcon(result.dataUri);
-        setTimeout(() => {
-          setMessages([
-            {
-              id: '1',
-              role: 'assistant',
-              content: "Hello! I'm Sree. How can I help you today?",
-            },
-          ]);
-          setIsLoading(false);
-        }, 1500); // Artificial delay to show the icon
       } else {
         console.error("Failed to fetch icon on load.", result.error);
+      }
+      setTimeout(() => {
         setMessages([
           {
             id: '1',
             role: 'assistant',
-            content: "Hello! I'm Sree. How can I help you today?",
+            content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
           },
         ]);
         setIsLoading(false);
-      }
+      }, 500);
     };
     fetchIcon();
   }, []);

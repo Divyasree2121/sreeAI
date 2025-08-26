@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, X } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -31,7 +31,11 @@ const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
 });
 
-export function ChatInterface() {
+interface ChatInterfaceProps {
+  onClose: () => void;
+}
+
+export function ChatInterface({ onClose }: ChatInterfaceProps) {
   const { toast } = useToast();
   const { 
     messages, 
@@ -118,6 +122,9 @@ export function ChatInterface() {
               )}
               <h2 className="text-lg font-semibold">Sree</h2>
             </div>
+            <Button variant="ghost" size="icon" onClick={onClose}>
+              <X className="h-5 w-5" />
+            </Button>
         </header>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
           <div className="space-y-6 p-4 md:p-6">
