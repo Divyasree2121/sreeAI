@@ -8,9 +8,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { SettingsPanel } from '@/components/settings-panel';
 import { ChatProvider, useChat } from '@/components/chat-provider';
 
 function IconPageContent() {
@@ -29,19 +26,6 @@ function IconPageContent() {
           <CardTitle className="text-center text-2xl font-bold tracking-tighter">
             Chatbot Icon
           </CardTitle>
-          <div className="absolute right-4 top-4">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Heart className="h-6 w-6" />
-                  <span className="sr-only">Settings</span>
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-[300px] sm:w-[400px]" align="end">
-                <SettingsPanel />
-              </PopoverContent>
-            </Popover>
-          </div>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center gap-6 p-6">
           <div className="relative h-64 w-64">

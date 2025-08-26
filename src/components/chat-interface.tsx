@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, Heart } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -24,8 +25,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from './ui/alert-dialog';
-import { SettingsPanel } from './settings-panel';
-import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import Image from 'next/image';
 
 const formSchema = z.object({
@@ -119,17 +118,6 @@ export function ChatInterface() {
               )}
               <h2 className="text-lg font-semibold">AIAssist</h2>
             </div>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Heart className="h-6 w-6" />
-                  <span className="sr-only">Settings</span>
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-[300px] sm:w-[400px]" align="end">
-                <SettingsPanel />
-              </PopoverContent>
-            </Popover>
         </header>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
           <div className="space-y-6 p-4 md:p-6">
