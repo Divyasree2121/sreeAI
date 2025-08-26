@@ -42,7 +42,7 @@ export async function getChatSummary(history: Message[]) {
 export async function getIcon() {
   try {
     const result = await generateIcon({
-        prompt: 'a simple, modern, stylized icon of a girl\'s face',
+        prompt: 'a minimalist and elegant icon of a woman\'s silhouette with flowing hair',
     });
     console.log('Generated Icon Data URI:', result.dataUri);
     return { success: true, dataUri: result.dataUri };
