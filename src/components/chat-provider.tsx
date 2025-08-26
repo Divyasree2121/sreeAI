@@ -38,14 +38,19 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
 
 
   useEffect(() => {
-    setMessages([
-      {
-        id: '1',
-        role: 'assistant',
-        content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
-      },
-    ]);
-    setIsLoading(false);
+    const initialMessage: Message = {
+      id: '1',
+      role: 'assistant',
+      content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
+    };
+    
+    // Simulate loading and then set the initial message
+    const timer = setTimeout(() => {
+      setMessages([initialMessage]);
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleSummarize = async () => {
