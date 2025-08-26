@@ -13,19 +13,18 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
 import { useChat } from '@/components/chat-provider';
-import { SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 
 export function SettingsPanel() {
   const { handleSummarize, isSummarizing } = useChat();
 
   return (
-    <>
-      <SheetHeader className="mb-6">
-        <SheetTitle>Settings</SheetTitle>
-        <SheetDescription>
-          Customize the AI's behavior and manage your chat.
-        </SheetDescription>
-      </SheetHeader>
+    <div className="space-y-6">
+       <div className="space-y-1">
+          <h3 className="font-medium">Settings</h3>
+          <p className="text-sm text-muted-foreground">
+            Customize the AI's behavior and manage your chat.
+          </p>
+        </div>
       <div className="flex h-full flex-col">
         <div className="flex-1 space-y-6">
           <div className="space-y-4">
@@ -73,6 +72,6 @@ export function SettingsPanel() {
           </p>
         </footer>
       </div>
-    </>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, Bot, Cog, Menu } from 'lucide-react';
+import { ArrowUp, Bot, Heart } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -24,8 +24,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from './ui/alert-dialog';
-import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { SettingsPanel } from './settings-panel';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -110,17 +110,17 @@ export function ChatInterface() {
               <Bot className="h-6 w-6 text-primary" />
               <h2 className="text-lg font-semibold">AIAssist</h2>
             </div>
-            <Sheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
-              <SheetTrigger asChild>
+            <Popover open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+              <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <Cog className="h-6 w-6" />
+                  <Heart className="h-6 w-6" />
                   <span className="sr-only">Settings</span>
                 </Button>
-              </SheetTrigger>
-              <SheetContent className="w-[300px] sm:w-[400px]">
+              </PopoverTrigger>
+              <PopoverContent className="w-[300px] sm:w-[400px]" align="end">
                 <SettingsPanel />
-              </SheetContent>
-            </Sheet>
+              </PopoverContent>
+            </Popover>
         </header>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
           <div className="space-y-6 p-4 md:p-6">
