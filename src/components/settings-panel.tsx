@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Bot, Cog, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -13,9 +14,31 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
 import { useChat } from '@/components/chat-provider';
+import { getIcon } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
 
 export function SettingsPanel() {
   const { handleSummarize, isSummarizing } = useChat();
+  const { toast } = useToast();
+  const [isGeneratingIcon, setIsGeneratingIcon] = useState(false);
+
+  const handleGenerateIcon = async () => {
+    setIsGeneratingIcon(true);
+    const result = await getIcon();
+    if (result.success) {
+        toast({
+            title: 'Icon Generated!',
+            description: 'Check the console for the data URI.',
+          });
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Icon generation failed.',
+        description: result.error,
+      });
+    }
+    setIsGeneratingIcon(false);
+  };
 
   return (
     <div className="space-y-6">
@@ -63,6 +86,14 @@ export function SettingsPanel() {
               disabled={isSummarizing}
             >
               {isSummarizing ? 'Summarizing...' : 'Summarize Conversation'}
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={handleGenerateIcon}
+              disabled={isGeneratingIcon}
+            >
+              {isGeneratingIcon ? 'Generating...' : 'Generate Chatbot Icon'}
             </Button>
           </div>
         </div>

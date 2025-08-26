@@ -2,6 +2,7 @@
 
 import { generateResponse } from '@/ai/flows/generate-response';
 import { summarizeChat } from '@/ai/flows/summarize-chat';
+import { generateIcon } from '@/ai/flows/generate-icon';
 import type { Message } from '@/lib/types';
 
 const formatHistory = (history: Message[]) => {
@@ -35,5 +36,18 @@ export async function getChatSummary(history: Message[]) {
   } catch (error) {
     console.error(error);
     return { success: false, error: 'Failed to summarize chat. Please try again.' };
+  }
+}
+
+export async function getIcon() {
+  try {
+    const result = await generateIcon({
+        prompt: 'a modern avatar for a friendly but professional chatbot',
+    });
+    console.log('Generated Icon Data URI:', result.dataUri);
+    return { success: true, dataUri: result.dataUri };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: 'Failed to generate icon. Please try again.' };
   }
 }
