@@ -8,14 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Heart, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-function WakeUpScreen({ onFinished }: { onFinished: () => void }) {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onFinished();
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, [onFinished]);
-
+function WakeUpScreen() {
   return (
     <div className="flex h-screen w-full flex-col items-center justify-center bg-background">
       <motion.div
@@ -36,11 +29,10 @@ function WakeUpScreen({ onFinished }: { onFinished: () => void }) {
 
 function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [isWakingUp, setIsWakingUp] = useState(true);
   const { isLoading } = useChat();
 
-  if (isWakingUp || isLoading) {
-    return <WakeUpScreen onFinished={() => setIsWakingUp(false)} />;
+  if (isLoading) {
+    return <WakeUpScreen />;
   }
 
   return (
