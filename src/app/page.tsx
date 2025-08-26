@@ -9,7 +9,7 @@ import Image from "next/image";
 function ChatWrapper() {
   const { isLoading, icon } = useChat();
 
-  if (isLoading && !icon) {
+  if (isLoading) {
     return (
       <div className="relative flex h-screen w-full items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -17,23 +17,6 @@ function ChatWrapper() {
           <p className="text-muted-foreground">Sree is waking up...</p>
         </div>
       </div>
-    );
-  }
-
-  if (isLoading && icon) {
-    return (
-        <div className="relative flex h-screen w-full items-center justify-center bg-background">
-            <div className="flex flex-col items-center gap-4">
-                <Image
-                    src={icon}
-                    alt="Chatbot Icon"
-                    width={96}
-                    height={96}
-                    className="h-24 w-24 rounded-full"
-                />
-                <p className="text-muted-foreground">Sree is waking up...</p>
-            </div>
-        </div>
     );
   }
   
