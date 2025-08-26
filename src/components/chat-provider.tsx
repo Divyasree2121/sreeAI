@@ -28,17 +28,9 @@ export const useChat = () => {
   return context;
 };
 
-const initialMessages: Message[] = [
-  {
-    id: '1',
-    role: 'assistant',
-    content: "Hello! I'm AIAssist. How can I help you today?",
-  },
-];
-
 export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const { toast } = useToast();
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summary, setSummary] = useState('');
@@ -49,8 +41,22 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
       const result = await getIcon();
       if (result.success && result.dataUri) {
         setIcon(result.dataUri);
+        setMessages([
+          {
+            id: '1',
+            role: 'assistant',
+            content: "Hello! I'm AIAssist. How can I help you today?",
+          },
+        ]);
       } else {
         console.error("Failed to fetch icon on load.");
+        setMessages([
+            {
+              id: '1',
+              role: 'assistant',
+              content: "Hello! I'm AIAssist. How can I help you today?",
+            },
+          ]);
       }
     };
     fetchIcon();
