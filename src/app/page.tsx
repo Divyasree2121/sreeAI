@@ -14,7 +14,7 @@ function ChatWrapper() {
       <div className="relative flex h-screen w-full items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Skeleton className="h-24 w-24 rounded-full" />
-          <p className="text-muted-foreground">AIAssist is waking up...</p>
+          <p className="text-muted-foreground">Sree is waking up...</p>
         </div>
       </div>
     );
@@ -31,7 +31,7 @@ function ChatWrapper() {
                     height={96}
                     className="h-24 w-24 rounded-full"
                 />
-                <p className="text-muted-foreground">AIAssist is waking up...</p>
+                <p className="text-muted-foreground">Sree is waking up...</p>
             </div>
         </div>
     );

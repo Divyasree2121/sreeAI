@@ -116,7 +116,7 @@ export function ChatInterface() {
                   className="rounded-full"
                 />
               )}
-              <h2 className="text-lg font-semibold">AIAssist</h2>
+              <h2 className="text-lg font-semibold">Sree</h2>
             </div>
         </header>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>

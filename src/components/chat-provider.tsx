@@ -50,18 +50,18 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
             {
               id: '1',
               role: 'assistant',
-              content: "Hello! I'm AIAssist. How can I help you today?",
+              content: "Hello! I'm Sree. How can I help you today?",
             },
           ]);
           setIsLoading(false);
         }, 1500); // Artificial delay to show the icon
       } else {
-        console.error("Failed to fetch icon on load.");
+        console.error("Failed to fetch icon on load.", result.error);
         setMessages([
           {
             id: '1',
             role: 'assistant',
-            content: "Hello! I'm AIAssist. How can I help you today?",
+            content: "Hello! I'm Sree. How can I help you today?",
           },
         ]);
         setIsLoading(false);
