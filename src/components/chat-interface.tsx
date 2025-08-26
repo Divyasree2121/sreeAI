@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, Bot, Heart } from 'lucide-react';
+import { ArrowUp, Cog } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -27,7 +27,6 @@ import {
 import { SettingsPanel } from './settings-panel';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import Image from 'next/image';
-import { Skeleton } from './ui/skeleton';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -42,8 +41,7 @@ export function ChatInterface() {
     setIsGenerating,
     summary,
     setSummary,
-    icon,
-    isLoading,
+    icon
   } = useChat();
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -104,41 +102,13 @@ export function ChatInterface() {
       setMessages((prev) => prev.slice(0, -1));
     }
   };
-
-  if (isLoading) {
-    return (
-      <div className="flex h-screen flex-col">
-        <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 md:px-6">
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-8 w-8 rounded-full" />
-            <Skeleton className="h-6 w-24" />
-          </div>
-          <Skeleton className="h-8 w-8 rounded-full" />
-        </header>
-        <div className="flex-1 p-4 md:p-6">
-          <div className="flex items-start gap-4">
-            <Skeleton className="h-9 w-9 rounded-full" />
-            <div className="space-y-2">
-              <Skeleton className="h-4 w-[250px]" />
-              <Skeleton className="h-4 w-[200px]" />
-            </div>
-          </div>
-        </div>
-        <div className="border-t bg-card/80 p-4 backdrop-blur-sm">
-          <div className="relative mx-auto max-w-3xl">
-            <Skeleton className="h-[44px] w-full rounded-full" />
-          </div>
-        </div>
-      </div>
-    );
-  }
   
   return (
     <>
       <div className="flex h-screen flex-col">
         <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 md:px-6">
             <div className="flex items-center gap-2">
-              {icon ? (
+              {icon && (
                 <Image
                   src={icon}
                   alt="Chatbot Icon"
@@ -146,15 +116,13 @@ export function ChatInterface() {
                   height={32}
                   className="rounded-full"
                 />
-              ) : (
-                <Bot className="h-6 w-6 text-primary" />
               )}
               <h2 className="text-lg font-semibold">AIAssist</h2>
             </div>
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon">
-                  <Heart className="h-6 w-6" />
+                  <Cog className="h-6 w-6" />
                   <span className="sr-only">Settings</span>
                 </Button>
               </PopoverTrigger>
