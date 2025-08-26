@@ -1,0 +1,71 @@
+'use client';
+
+import type { Message } from '@/lib/types';
+import { createContext, useContext, useState, ReactNode } from 'react';
+import { getChatSummary } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+
+type ChatContextType = {
+  messages: Message[];
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
+  isGenerating: boolean;
+  setIsGenerating: React.Dispatch<React.SetStateAction<boolean>>;
+  handleSummarize: () => Promise<void>;
+  isSummarizing: boolean;
+  summary: string;
+  setSummary: React.Dispatch<React.SetStateAction<string>>;
+};
+
+const ChatContext = createContext<ChatContextType | undefined>(undefined);
+
+export const useChat = () => {
+  const context = useContext(ChatContext);
+  if (!context) {
+    throw new Error('useChat must be used within a ChatProvider');
+  }
+  return context;
+};
+
+const initialMessages: Message[] = [
+  {
+    id: '1',
+    role: 'assistant',
+    content: "Hello! I'm AIAssist. How can I help you today?",
+  },
+];
+
+export const ChatProvider = ({ children }: { children: ReactNode }) => {
+  const { toast } = useToast();
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isSummarizing, setIsSummarizing] = useState(false);
+  const [summary, setSummary] = useState('');
+
+  const handleSummarize = async () => {
+    setIsSummarizing(true);
+    const result = await getChatSummary(messages);
+    if (result.success && result.summary) {
+      setSummary(result.summary);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Summarization failed.',
+        description: result.error,
+      });
+    }
+    setIsSummarizing(false);
+  };
+  
+  const value = {
+    messages,
+    setMessages,
+    isGenerating,
+    setIsGenerating,
+    handleSummarize,
+    isSummarizing,
+    summary,
+    setSummary
+  };
+  
+  return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
+};
