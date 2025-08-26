@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -35,7 +36,8 @@ function IconPageContent() {
               <Image
                 src={icon}
                 alt="Chatbot Icon"
-                fill
+                width={256}
+                height={256}
                 className="rounded-full object-cover"
               />
             ) : (

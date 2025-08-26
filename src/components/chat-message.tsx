@@ -1,3 +1,4 @@
+
 import { Bot, User } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -18,14 +19,14 @@ export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
   return (
     <div
       className={cn(
-        'flex items-start gap-4 animate-in fade-in',
-        isUser && 'justify-end'
+        'flex items-start gap-3',
+        isUser ? 'flex-row-reverse' : 'flex-row'
       )}
     >
       {!isUser && (
-        <Avatar className="h-9 w-9 border border-primary/20">
+        <Avatar className="h-8 w-8 border border-primary/20">
           {icon ? (
-            <Image src={icon} alt="Chatbot icon" width={36} height={36} className="rounded-full" />
+            <Image src={icon} alt="Chatbot icon" width={32} height={32} className="rounded-full" />
           ) : (
             <AvatarFallback className="bg-primary/20">
               <Bot className="h-5 w-5 text-primary" />
@@ -36,7 +37,7 @@ export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
 
       <div
         className={cn(
-          'max-w-[75%] space-y-2 rounded-lg p-3 shadow-sm',
+          'max-w-[75%] rounded-2xl p-3 px-4 shadow-sm',
           isUser
             ? 'rounded-br-none bg-primary text-primary-foreground'
             : 'rounded-bl-none bg-card'
@@ -53,7 +54,7 @@ export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
       </div>
 
       {isUser && (
-        <Avatar className="h-9 w-9">
+        <Avatar className="h-8 w-8">
           <AvatarFallback>
             <User className="h-5 w-5" />
           </AvatarFallback>

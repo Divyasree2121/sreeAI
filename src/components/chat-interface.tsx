@@ -26,6 +26,8 @@ import {
   AlertDialogTitle,
 } from './ui/alert-dialog';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -33,9 +35,10 @@ const formSchema = z.object({
 
 interface ChatInterfaceProps {
   onClose: () => void;
+  className?: string;
 }
 
-export function ChatInterface({ onClose }: ChatInterfaceProps) {
+export function ChatInterface({ onClose, className }: ChatInterfaceProps) {
   const { toast } = useToast();
   const { 
     messages, 
@@ -108,47 +111,52 @@ export function ChatInterface({ onClose }: ChatInterfaceProps) {
   
   return (
     <>
-      <div className="flex h-screen flex-col">
-        <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 md:px-6">
-            <div className="flex items-center gap-2">
+      <Card className={cn("w-[calc(100vw-32px)] sm:w-[440px] h-[70vh] flex flex-col shadow-2xl rounded-xl", className)}>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div className="flex items-center gap-3">
               {icon && (
                 <Image
                   src={icon}
                   alt="Chatbot Icon"
-                  width={32}
-                  height={32}
+                  width={40}
+                  height={40}
                   className="rounded-full"
                 />
               )}
-              <h2 className="text-lg font-semibold">Sree</h2>
+              <div className='flex flex-col'>
+                <h2 className="text-lg font-semibold">Sree</h2>
+                <p className='text-xs text-muted-foreground'>Your Personal AI Assistant</p>
+              </div>
             </div>
-            <Button variant="ghost" size="icon" onClick={onClose}>
+            <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8">
               <X className="h-5 w-5" />
             </Button>
-        </header>
+        </CardHeader>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
-          <div className="space-y-6 p-4 md:p-6">
-            {messages.map((message) => (
-                <ChatMessage
-                key={message.id}
-                message={message}
-              />
-            ))}
-            {isGenerating && (
-                <ChatMessage
-                message={{ id: 'loading', role: 'assistant', content: '' }}
-                isLoading={true}
+          <CardContent className='py-0'>
+            <div className="space-y-4">
+              {messages.map((message) => (
+                  <ChatMessage
+                  key={message.id}
+                  message={message}
                 />
-            )}
-          </div>
+              ))}
+              {isGenerating && (
+                  <ChatMessage
+                  message={{ id: 'loading', role: 'assistant', content: '' }}
+                  isLoading={true}
+                  />
+              )}
+            </div>
+          </CardContent>
         </ScrollArea>
-        <div className="border-t bg-card/80 p-4 backdrop-blur-sm">
+        <CardFooter>
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="relative mx-auto max-w-3xl"
+            className="relative w-full"
           >
             <Textarea
-              placeholder="Type your message here..."
+              placeholder="Type your message..."
               className="min-h-[44px] resize-none rounded-full border-2 border-input bg-background px-5 py-3 pr-16 shadow-sm"
               {...form.register('message')}
               onKeyDown={(e) => {
@@ -167,8 +175,8 @@ export function ChatInterface({ onClose }: ChatInterfaceProps) {
               <ArrowUp className="h-5 w-5" />
             </Button>
           </form>
-        </div>
-      </div>
+        </CardFooter>
+      </Card>
       <AlertDialog open={!!summary} onOpenChange={() => setSummary('')}>
         <AlertDialogContent>
           <AlertDialogHeader>
