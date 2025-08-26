@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -42,7 +42,6 @@ export function ChatInterface() {
     setSummary
   } = useChat();
 
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -110,7 +109,7 @@ export function ChatInterface() {
               <Bot className="h-6 w-6 text-primary" />
               <h2 className="text-lg font-semibold">AIAssist</h2>
             </div>
-            <Popover open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+            <Popover>
               <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon">
                   <Heart className="h-6 w-6" />
