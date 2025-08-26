@@ -1,8 +1,8 @@
 'use client';
 
 import type { Message } from '@/lib/types';
-import { createContext, useContext, useState, ReactNode } from 'react';
-import { getChatSummary } from '@/app/actions';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { getChatSummary, getIcon } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 
 type ChatContextType = {
@@ -14,6 +14,8 @@ type ChatContextType = {
   isSummarizing: boolean;
   summary: string;
   setSummary: React.Dispatch<React.SetStateAction<string>>;
+  icon: string | null;
+  setIcon: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -40,6 +42,19 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summary, setSummary] = useState('');
+  const [icon, setIcon] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchIcon = async () => {
+      const result = await getIcon();
+      if (result.success && result.dataUri) {
+        setIcon(result.dataUri);
+      } else {
+        console.error("Failed to fetch icon on load.");
+      }
+    };
+    fetchIcon();
+  }, []);
 
   const handleSummarize = async () => {
     setIsSummarizing(true);
@@ -64,7 +79,9 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     handleSummarize,
     isSummarizing,
     summary,
-    setSummary
+    setSummary,
+    icon,
+    setIcon
   };
   
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

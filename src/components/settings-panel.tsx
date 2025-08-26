@@ -18,17 +18,18 @@ import { getIcon } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 
 export function SettingsPanel() {
-  const { handleSummarize, isSummarizing } = useChat();
+  const { handleSummarize, isSummarizing, setIcon } = useChat();
   const { toast } = useToast();
   const [isGeneratingIcon, setIsGeneratingIcon] = useState(false);
 
   const handleGenerateIcon = async () => {
     setIsGeneratingIcon(true);
     const result = await getIcon();
-    if (result.success) {
+    if (result.success && result.dataUri) {
+        setIcon(result.dataUri);
         toast({
             title: 'Icon Generated!',
-            description: 'Check the console for the data URI.',
+            description: 'The new icon has been applied.',
           });
     } else {
       toast({
@@ -93,7 +94,7 @@ export function SettingsPanel() {
               onClick={handleGenerateIcon}
               disabled={isGeneratingIcon}
             >
-              {isGeneratingIcon ? 'Generating...' : 'Generate Chatbot Icon'}
+              {isGeneratingIcon ? 'Generating...' : 'Regenerate Chatbot Icon'}
             </Button>
           </div>
         </div>

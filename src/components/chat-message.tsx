@@ -1,8 +1,10 @@
 import { Bot, User } from 'lucide-react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Skeleton } from './ui/skeleton';
+import { useChat } from './chat-provider';
 
 interface ChatMessageProps {
   message: Message;
@@ -10,6 +12,7 @@ interface ChatMessageProps {
 }
 
 export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
+  const { icon } = useChat();
   const isUser = message.role === 'user';
 
   return (
@@ -21,9 +24,13 @@ export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
     >
       {!isUser && (
         <Avatar className="h-9 w-9 border border-primary/20">
-          <AvatarFallback className="bg-primary/20">
-            <Bot className="h-5 w-5 text-primary" />
-          </AvatarFallback>
+          {icon ? (
+            <Image src={icon} alt="Chatbot icon" width={36} height={36} className="rounded-full" />
+          ) : (
+            <AvatarFallback className="bg-primary/20">
+              <Bot className="h-5 w-5 text-primary" />
+            </AvatarFallback>
+          )}
         </Avatar>
       )}
 

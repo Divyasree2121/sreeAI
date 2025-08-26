@@ -26,6 +26,7 @@ import {
 } from './ui/alert-dialog';
 import { SettingsPanel } from './settings-panel';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import Image from 'next/image';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -39,7 +40,8 @@ export function ChatInterface() {
     isGenerating, 
     setIsGenerating,
     summary,
-    setSummary
+    setSummary,
+    icon
   } = useChat();
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -106,7 +108,17 @@ export function ChatInterface() {
       <div className="flex h-screen flex-col">
         <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 md:px-6">
             <div className="flex items-center gap-2">
-              <Bot className="h-6 w-6 text-primary" />
+              {icon ? (
+                <Image
+                  src={icon}
+                  alt="Chatbot Icon"
+                  width={32}
+                  height={32}
+                  className="rounded-full"
+                />
+              ) : (
+                <Bot className="h-6 w-6 text-primary" />
+              )}
               <h2 className="text-lg font-semibold">AIAssist</h2>
             </div>
             <Popover>
