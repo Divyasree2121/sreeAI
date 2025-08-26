@@ -46,8 +46,7 @@ export function ChatInterface({ onClose, className }: ChatInterfaceProps) {
     isGenerating, 
     setIsGenerating,
     summary,
-    setSummary,
-    icon
+    setSummary
   } = useChat();
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -114,15 +113,6 @@ export function ChatInterface({ onClose, className }: ChatInterfaceProps) {
       <Card className={cn("w-[calc(100vw-32px)] sm:w-[440px] h-[70vh] flex flex-col shadow-2xl rounded-xl", className)}>
         <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-3">
-              {icon && (
-                <Image
-                  src={icon}
-                  alt="Chatbot Icon"
-                  width={40}
-                  height={40}
-                  className="rounded-full"
-                />
-              )}
               <div className='flex flex-col'>
                 <h2 className="text-lg font-semibold">Sree</h2>
                 <p className='text-xs text-muted-foreground'>Your Personal AI Assistant</p>

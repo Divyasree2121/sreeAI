@@ -3,7 +3,7 @@
 
 import type { Message } from '@/lib/types';
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-import { getChatSummary, getIcon } from '@/app/actions';
+import { getChatSummary } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 
 type ChatContextType = {
@@ -15,8 +15,6 @@ type ChatContextType = {
   isSummarizing: boolean;
   summary: string;
   setSummary: React.Dispatch<React.SetStateAction<string>>;
-  icon: string | null;
-  setIcon: React.Dispatch<React.SetStateAction<string | null>>;
   isLoading: boolean;
 };
 
@@ -36,29 +34,18 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSummarizing, setIsSummarizing] = useState(false);
   const [summary, setSummary] = useState('');
-  const [icon, setIcon] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
 
   useEffect(() => {
-    const fetchIcon = async () => {
-      setIsLoading(true);
-      const result = await getIcon();
-      if (result.success && result.dataUri) {
-        setIcon(result.dataUri);
-      } else {
-        console.error("Failed to fetch icon on load.", result.error);
-      }
-      setMessages([
-        {
-          id: '1',
-          role: 'assistant',
-          content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
-        },
-      ]);
-      setIsLoading(false);
-    };
-    fetchIcon();
+    setMessages([
+      {
+        id: '1',
+        role: 'assistant',
+        content: "👋 Hello! I’m Sree, your personal AI assistant. I’m here to support you with your projects, coding, or even just to chat. How’s your day going?",
+      },
+    ]);
+    setIsLoading(false);
   }, []);
 
   const handleSummarize = async () => {
@@ -85,8 +72,6 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     isSummarizing,
     summary,
     setSummary,
-    icon,
-    setIcon,
     isLoading,
   };
   

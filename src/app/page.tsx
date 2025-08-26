@@ -3,13 +3,11 @@
 
 import { useState } from 'react';
 import { ChatInterface } from "@/components/chat-interface";
-import { ChatProvider, useChat } from "@/components/chat-provider";
-import Image from "next/image";
+import { ChatProvider } from "@/components/chat-provider";
 import { Button } from '@/components/ui/button';
 import { MessageCircle, X } from 'lucide-react';
 
 function App() {
-  const { icon } = useChat();
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
@@ -25,11 +23,7 @@ function App() {
         size="icon"
       >
         {isChatOpen ? <X className="h-8 w-8" /> : (
-            icon ? (
-                <Image src={icon} alt="Sree" fill className="rounded-full object-cover" />
-            ) : (
-                <MessageCircle className="h-8 w-8" />
-            )
+            <MessageCircle className="h-8 w-8" />
         )}
       </Button>
     </div>
