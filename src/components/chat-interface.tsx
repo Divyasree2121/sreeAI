@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, X } from 'lucide-react';
+import { ArrowUp, Heart, X } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -28,6 +28,7 @@ import {
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
+import { Avatar, AvatarFallback } from './ui/avatar';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -113,6 +114,11 @@ export function ChatInterface({ onClose, className }: ChatInterfaceProps) {
       <Card className={cn("w-[calc(100vw-32px)] sm:w-[440px] h-[70vh] flex flex-col shadow-2xl rounded-xl", className)}>
         <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-3">
+              <Avatar className="h-10 w-10 border-2 border-primary/20">
+                <AvatarFallback className="bg-primary/20">
+                  <Heart className="h-6 w-6 text-primary" />
+                </AvatarFallback>
+              </Avatar>
               <div className='flex flex-col'>
                 <h2 className="text-lg font-semibold">Sree</h2>
                 <p className='text-xs text-muted-foreground'>Your Personal AI Assistant</p>

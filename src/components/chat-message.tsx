@@ -1,5 +1,5 @@
 
-import { Bot, User } from 'lucide-react';
+import { Heart, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Message } from '@/lib/types';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -23,7 +23,7 @@ export function ChatMessage({ message, isLoading = false }: ChatMessageProps) {
       {!isUser && (
         <Avatar className="h-8 w-8 border border-primary/20">
           <AvatarFallback className="bg-primary/20">
-            <Bot className="h-5 w-5 text-primary" />
+            <Heart className="h-5 w-5 text-primary" />
           </AvatarFallback>
         </Avatar>
       )}

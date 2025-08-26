@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ChatInterface } from "@/components/chat-interface";
 import { ChatProvider } from "@/components/chat-provider";
 import { Button } from '@/components/ui/button';
-import { MessageCircle, X } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 
 function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -23,7 +23,7 @@ function App() {
         size="icon"
       >
         {isChatOpen ? <X className="h-8 w-8" /> : (
-            <MessageCircle className="h-8 w-8" />
+            <Heart className="h-8 w-8" />
         )}
       </Button>
     </div>
