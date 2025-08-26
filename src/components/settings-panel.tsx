@@ -1,13 +1,6 @@
 'use client';
 
 import { Bot, Cog, Zap } from 'lucide-react';
-import {
-  SidebarHeader,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-} from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
@@ -20,25 +13,23 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
 import { useChat } from '@/components/chat-provider';
+import { SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 
 export function SettingsPanel() {
   const { handleSummarize, isSummarizing } = useChat();
 
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
-          <Bot className="h-8 w-8 text-primary" />
-          <h1 className="text-2xl font-bold">AIAssist</h1>
-        </div>
-      </SidebarHeader>
-      <SidebarContent className="flex-1 overflow-y-auto">
-        <SidebarGroup>
-          <SidebarGroupLabel className="flex items-center gap-2">
-            <Cog className="size-4" />
-            Settings
-          </SidebarGroupLabel>
-          <div className="space-y-4 p-2">
+    <>
+      <SheetHeader className="mb-6">
+        <SheetTitle>Settings</SheetTitle>
+        <SheetDescription>
+          Customize the AI's behavior and manage your chat.
+        </SheetDescription>
+      </SheetHeader>
+      <div className="flex h-full flex-col">
+        <div className="flex-1 space-y-6">
+          <div className="space-y-4">
+            <h3 className="font-medium">AI Configuration</h3>
             <div className="space-y-2">
               <Label htmlFor="persona">Persona</Label>
               <Select defaultValue="friendly">
@@ -63,14 +54,9 @@ export function SettingsPanel() {
               />
             </div>
           </div>
-        </SidebarGroup>
-        <Separator />
-        <SidebarGroup>
-           <SidebarGroupLabel className="flex items-center gap-2">
-            <Zap className="size-4" />
-            Actions
-          </SidebarGroupLabel>
-          <div className="p-2">
+          <Separator />
+          <div className="space-y-4">
+            <h3 className="font-medium">Actions</h3>
             <Button
               variant="outline"
               className="w-full"
@@ -80,13 +66,13 @@ export function SettingsPanel() {
               {isSummarizing ? 'Summarizing...' : 'Summarize Conversation'}
             </Button>
           </div>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarFooter>
-        <p className="p-4 text-center text-xs text-muted-foreground">
-          Built with Firebase and Genkit.
-        </p>
-      </SidebarFooter>
-    </div>
+        </div>
+        <footer className="mt-6">
+          <p className="text-center text-xs text-muted-foreground">
+            Built with Firebase and Genkit.
+          </p>
+        </footer>
+      </div>
+    </>
   );
 }

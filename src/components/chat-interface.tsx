@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowUp, Menu } from 'lucide-react';
+import { ArrowUp, Bot, Cog, Menu } from 'lucide-react';
 
 import type { Message } from '@/lib/types';
 import { getAiResponse } from '@/app/actions';
@@ -24,7 +24,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from './ui/alert-dialog';
-import { useSidebar } from './ui/sidebar';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { SettingsPanel } from './settings-panel';
 
 const formSchema = z.object({
   message: z.string().min(1, 'Message cannot be empty.'),
@@ -32,7 +33,6 @@ const formSchema = z.object({
 
 export function ChatInterface() {
   const { toast } = useToast();
-  const { toggleSidebar } = useSidebar();
   const { 
     messages, 
     setMessages, 
@@ -42,6 +42,7 @@ export function ChatInterface() {
     setSummary
   } = useChat();
 
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -104,17 +105,22 @@ export function ChatInterface() {
   return (
     <>
       <div className="flex h-screen flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-card px-4 md:px-6">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => toggleSidebar()}
-              className="md:hidden"
-            >
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Toggle settings</span>
-            </Button>
-            <h2 className="text-lg font-semibold">Chat</h2>
+        <header className="flex h-14 items-center justify-between gap-4 border-b bg-card px-4 md:px-6">
+            <div className="flex items-center gap-2">
+              <Bot className="h-6 w-6 text-primary" />
+              <h2 className="text-lg font-semibold">AIAssist</h2>
+            </div>
+            <Sheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Cog className="h-6 w-6" />
+                  <span className="sr-only">Settings</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="w-[300px] sm:w-[400px]">
+                <SettingsPanel />
+              </SheetContent>
+            </Sheet>
         </header>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
           <div className="space-y-6 p-4 md:p-6">
